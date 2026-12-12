@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A five-phase, thirteen-step playbook for turning an idea into a production-grade AI agent. Compiled from Anthropic's public FDE field guidance.">
+<title>From Idea to Production · Agent Engineering Playbook · CHQ</title>
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  body{background:
+    linear-gradient(180deg,rgba(10,22,38,.72),rgba(10,22,38,.9)),
+    url("assets/img/bg-content.jpg") center/cover no-repeat fixed var(--bg);}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#phase1">Phase 1 · Prioritize</a></li>
+    <li><a href="#phase2">Phase 2 · Discover &amp; Design</a></li>
+    <li><a href="#phase3">Phase 3 · Build &amp; Prove</a></li>
+    <li><a href="#phase4">Phase 4 · Go Live</a></li>
+    <li><a href="#phase5">Phase 5 · Sustain</a></li>
+    <li><a href="#assets">Reusable Assets</a></li>
+    <li><a href="appendix/sources.html">Sources &amp; Acknowledgements</a></li>
+    <li><a href="appendix/glossary.html">Glossary</a></li>
+    <li><a href="appendix/legal.html">Adaptation &amp; Notice</a></li>
+    <li><a href="javascript:CHQAuth.logout()">Sign out</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="page">
+  <h1>From Idea to Production: An Agent Engineering Playbook</h1>
+  <p class="sub">A five-phase, thirteen-step path for taking a single agent from a business idea to production in a large enterprise. This playbook is a structured compilation of the forward-deployed engineering (FDE) process shared in public by Anthropic; the original article and its copyright remain with the original author and Anthropic.</p>
+  <div class="badges">
+    <span class="badge gold">Playbook v1.0</span>
+    <span class="badge blue">5 Phases · 13 Steps</span>
+    <span class="badge green">Compiled edition</span>
+    <span class="badge">Enterprise delivery reference</span>
+  </div>
+  <div class="notice blue">Source: <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">How Anthropic's engineers turn ideas into AI agents</a> · Author: Abby Sticha &amp; Anthropic FDE Team · Published Dec 7, 2026. Diagrams on this page are redrawn schematics, not the original artwork.</div>
+</header>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="card" id="overview">
+  <h2>Overview</h2>
+  <p>A working prototype can often be built in days. Moving that prototype into production — especially in regulated industries — takes far longer, and most of that effort sits in the work <em>around</em> the agent rather than the agent itself: access to the systems it reads and writes, SME time to review outputs, and sign-off from the risk and compliance stakeholders who own the outcome if something goes wrong.</p>
+  <p>Without a clear methodology, expectations across stakeholder groups diverge, issues surface late, and the team repeats setbacks: missing data access, a moving acceptance bar, or a first security review the week before go-live. A repeatable playbook lets the team anticipate those steps and keep momentum toward production.</p>
+  <p>The methodology below runs in <b>five phases and thirteen steps</b>. A new use case advances through the sequence; once the platform exists, each new agent starts again at Step 1 on the same foundation.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Build loop from idea to go-live and ongoing maintenance">
+      <defs>
+        <marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9FB4C8"/></marker>
+      </defs>
+      <!-- main timeline -->
+      <g font-family="system-ui,sans-serif" font-size="13" fill="#D8E6F2">
+        <text x="20" y="60" fill="#FFFFFF" font-weight="700">Idea</text>
+        <line x1="70" y1="55" x2="170" y2="55" stroke="#9FB4C8" stroke-width="2" marker-end="url(#arr1)"/>
+        <text x="190" y="60">01 Prioritize</text>
+        <line x1="300" y1="55" x2="380" y2="55" stroke="#9FB4C8" stroke-width="2" marker-end="url(#arr1)"/>
+        <text x="395" y="60">02–05 Discover &amp; design</text>
+        <line x1="560" y1="55" x2="600" y2="55" stroke="#9FB4C8" stroke-width="2" marker-end="url(#arr1)"/>
+        <text x="615" y="60">06–10 Build</text>
+        <line x1="700" y1="55" x2="730" y2="55" stroke="#9FB4C8" stroke-width="2" marker-end="url(#arr1)"/>
+        <text x="745" y="60">11 Go live</text>
+        <line x1="810" y1="55" x2="850" y2="55" stroke="#E8B86D" stroke-width="2" marker-end="url(#arr1)"/>
+        <text x="745" y="105" fill="#E8B86D" font-weight="700">12–13 Sustain · Ongoing</text>
+      </g>
+      <!-- loop -->
+      <g font-family="system-ui,sans-serif" font-size="12" fill="#9FB4C8">
+        <path d="M240,150 C240,230 660,230 660,150" fill="none" stroke="#4FC3F7" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arr1)"/>
+        <text x="330" y="215">The build loop: each new use case starts again at Step 1 on the same platform</text>
+      </g>
+      <g fill="#1B3A57" stroke="rgba(255,255,255,.18)">
+        <rect x="180" y="135" width="120" height="34" rx="8"/>
+        <rect x="380" y="135" width="150" height="34" rx="8"/>
+        <rect x="600" y="135" width="120" height="34" rx="8"/>
+      </g>
+      <g font-family="system-ui,sans-serif" font-size="12" fill="#FFFFFF">
+        <text x="200" y="157">Prioritize</text>
+        <text x="395" y="157">Discover &amp; design</text>
+        <text x="615" y="157">Build</text>
+      </g>
+    </svg>
+    <figcaption><b>Figure 1 (redrawn).</b> The build loop, from idea to go-live and ongoing maintenance; the next use case re-enters at Step 1 on the shared platform.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ PHASE 1 ============ -->
+<section class="card" id="phase1">
+  <div class="phase-head">
+    <span class="phase-tag">PHASE 1</span>
+    <h2>Prioritize</h2>
+    <p class="phase-sub">Decide whether the work is agent-shaped, whether it is worth building, and whether the organization is ready to build it.</p>
+  </div>
+
+  <div class="step" id="step01">
+    <div class="step-top"><span class="step-num">01</span><h3>Prioritize the use case</h3></div>
+    <p>Most enterprises hold tens to hundreds of proposed agentic use cases. The FDE team narrows the backlog to cases that are both high value and ready to build. Each candidate passes two checkpoints, which sort it into one of four routes; only the case that clears both advances to Phase 2.</p>
+
+    <figure class="figure">
+      <svg viewBox="0 0 900 430" role="img" aria-label="Two prioritization checkpoints and four routes out">
+        <defs>
+          <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9FB4C8"/></marker>
+        </defs>
+        <g font-family="system-ui,sans-serif" font-size="12" fill="#D8E6F2">
+          <!-- candidate -->
+          <rect x="20" y="180" width="150" height="70" rx="10" fill="#10243A" stroke="rgba(255,255,255,.18)"/>
+          <text x="35" y="208" fill="#FFFFFF" font-weight="700">Candidate</text>
+          <text x="35" y="228">use case</text>
+          <!-- CP1 -->
+          <line x1="170" y1="215" x2="230" y2="215" stroke="#9FB4C8" marker-end="url(#arr2)"/>
+          <rect x="235" y="185" width="170" height="60" rx="10" fill="#16304A" stroke="#E8B86D"/>
+          <text x="250" y="210" fill="#FFFFFF">Checkpoint 1</text>
+          <text x="250" y="228">Is it agent-shaped?</text>
+          <!-- Yes branch -->
+          <line x1="405" y1="200" x2="470" y2="120" stroke="#9FB4C8" marker-end="url(#arr2)"/>
+          <text x="420" y="150" fill="#34d399">Yes</text>
+          <rect x="475" y="90" width="170" height="60" rx="10" fill="#16304A" stroke="#E8B86D"/>
+          <text x="490" y="115" fill="#FFFFFF">Checkpoint 2</text>
+          <text x="490" y="133">Ready to build?</text>
+          <line x1="645" y1="110" x2="710" y2="110" stroke="#9FB4C8" marker-end="url(#arr2)"/>
+          <text x="660" y="98" fill="#34d399">Ready</text>
+          <rect x="715" y="80" width="165" height="60" rx="10" fill="#E8835A"/>
+          <text x="730" y="105" fill="#FFFFFF" font-weight="700">Build</text>
+          <text x="730" y="125" fill="#FFFFFF">Continue to Discover &amp; Design</text>
+          <line x1="560" y1="150" x2="560" y2="185" stroke="#9FB4C8" marker-end="url(#arr2)"/>
+          <text x="570" y="175" fill="#f87171">Not yet</text>
+          <rect x="475" y="190" width="170" height="50" rx="10" fill="#1B3A57" stroke="rgba(255,255,255,.18)"/>
+          <text x="490" y="212" fill="#FFFFFF">Delay</text>
+          <text x="490" y="229">Stays on the roadmap while gaps close</text>
+          <!-- No branch -->
+          <line x1="405" y1="230" x2="470" y2="310" stroke="#9FB4C8" marker-end="url(#arr2)"/>
+          <text x="420" y="285" fill="#f87171">No</text>
+          <rect x="475" y="290" width="170" height="60" rx="10" fill="#16304A" stroke="#E8B86D"/>
+          <text x="490" y="315" fill="#FFFFFF">Checkpoint 2</text>
+          <text x="490" y="333">Ready to build?</text>
+          <line x1="645" y1="310" x2="710" y2="290" stroke="#9FB4C8" marker-end="url(#arr2)"/>
+          <text x="660" y="280" fill="#34d399">Ready</text>
+          <rect x="715" y="260" width="165" height="55" rx="10" fill="#1B3A57" stroke="rgba(79,195,247,.4)"/>
+          <text x="730" y="283" fill="#FFFFFF">Redirect</text>
+          <text x="730" y="300" fill="#D8E6F2">Other tooling (product, code, API)</text>
+          <line x1="560" y1="350" x2="560" y2="380" stroke="#9FB4C8" marker-end="url(#arr2)"/>
+          <text x="570" y="372" fill="#f87171">Not yet</text>
+          <rect x="475" y="385" width="170" height="40" rx="10" fill="#1B3A57" stroke="rgba(255,255,255,.18)"/>
+          <text x="490" y="410" fill="#FFFFFF">Backlog · revisit as models &amp; readiness change</text>
+        </g>
+      </svg>
+      <figcaption><b>Figure 2 (redrawn).</b> The two checkpoints and four routes: Build, Delay, Redirect, Backlog.</figcaption>
+    </figure>
+
+    <h3>Checkpoint 1 — Is this use case agent-shaped?</h3>
+    <p>A good agent-shaped case both leverages model reasoning and delivers real business impact. Rule out simpler solutions first: an existing product may cover the task; an ML model often fits prediction, an OR solver fits optimization, plain code fits fully deterministic workflows, and a single API call fits one-pass classification or summarization. Most real processes are a mix, so judge the process step by step.</p>
+
+    <figure class="figure">
+      <svg viewBox="0 0 900 330" role="img" aria-label="Deterministic workflow compared with a high-judgment agent">
+        <defs>
+          <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9FB4C8"/></marker>
+        </defs>
+        <g font-family="system-ui,sans-serif" font-size="12" fill="#D8E6F2">
+          <text x="40" y="34" fill="#FFFFFF" font-weight="700">Deterministic</text>
+          <text x="40" y="52" fill="#9FB4C8">Traditional automation or deterministic code</text>
+          <g fill="#1B3A57" stroke="rgba(255,255,255,.18)">
+            <rect x="40" y="70" width="220" height="38" rx="8"/><rect x="40" y="120" width="220" height="38" rx="8"/>
+            <rect x="40" y="170" width="220" height="38" rx="8"/><rect x="40" y="220" width="220" height="38" rx="8"/>
+            <rect x="40" y="270" width="220" height="38" rx="8" fill="#E8835A"/>
+          </g>
+          <g fill="#FFFFFF">
+            <text x="60" y="94">1. Task arrives</text><text x="60" y="144">2. Pull the data</text>
+            <text x="60" y="194">3. Apply the rules</text><text x="60" y="244">4. Compute the result</text>
+            <text x="60" y="294">5. Deliver output</text>
+          </g>
+          <g stroke="#9FB4C8" marker-end="url(#arr3)">
+            <line x1="150" y1="108" x2="150" y2="118"/><line x1="150" y1="158" x2="150" y2="168"/>
+            <line x1="150" y1="208" x2="150" y2="218"/><line x1="150" y1="258" x2="150" y2="268"/>
+          </g>
+          <text x="40" y="323" fill="#9FB4C8">Same steps in the same order, every time.</text>
+
+          <text x="470" y="34" fill="#FFFFFF" font-weight="700">High judgment</text>
+          <text x="470" y="52" fill="#9FB4C8">Many valid paths to the answer</text>
+          <rect x="560" y="70" width="180" height="38" rx="8" fill="#E8835A"/>
+          <text x="585" y="94" fill="#FFFFFF">Task arrives</text>
+          <g fill="#1B3A57" stroke="rgba(255,255,255,.18)">
+            <rect x="450" y="150" width="140" height="38" rx="8"/><rect x="610" y="150" width="140" height="38" rx="8"/><rect x="770" y="150" width="110" height="38" rx="8"/>
+            <rect x="450" y="215" width="140" height="38" rx="8"/><rect x="610" y="215" width="140" height="38" rx="8"/><rect x="770" y="215" width="110" height="38" rx="8"/>
+          </g>
+          <g fill="#D8E6F2" font-size="11">
+            <text x="465" y="174">Read the documents</text><text x="625" y="174">Query the systems</text><text x="780" y="174">Check policy</text>
+            <text x="465" y="239">Reconcile figures</text><text x="620" y="239">Flag for review</text><text x="780" y="239">Revise approach</text>
+          </g>
+          <g stroke="#9FB4C8" marker-end="url(#arr3)">
+            <line x1="600" y1="108" x2="520" y2="148"/><line x1="650" y1="108" x2="680" y2="148"/><line x1="700" y1="108" x2="820" y2="148"/>
+            <line x1="520" y1="188" x2="520" y2="213"/><line x1="680" y1="188" x2="680" y2="213"/><line x1="820" y1="188" x2="820" y2="213"/>
+          </g>
+          <rect x="560" y="275" width="220" height="38" rx="8" fill="#E8835A"/>
+          <text x="585" y="299" fill="#FFFFFF">Answer, with rationale</text>
+          <g stroke="#9FB4C8" marker-end="url(#arr3)"><line x1="520" y1="253" x2="600" y2="273"/><line x1="680" y1="253" x2="680" y2="273"/><line x1="820" y1="253" x2="760" y2="273"/></g>
+          <text x="470" y="323" fill="#9FB4C8">The agent chooses its route based on what it finds.</text>
+        </g>
+      </svg>
+      <figcaption><b>Figure 3 (redrawn).</b> A deterministic workflow versus a high-judgment agent.</figcaption>
+    </figure>
+
+    <div class="checklist">
+      <div class="mini-card">
+        <h4>Technical shape — can an agent do this well?</h4>
+        <ul class="tight">
+          <li><b>Orchestration:</b> multiple steps and systems, with reasoning between them.</li>
+          <li><b>Judgment:</b> each case needs context, ambiguity, or policy interpretation rather than fixed rules.</li>
+          <li><b>Steerability:</b> a written SOP, policy, or template exists — or someone can write one in days.</li>
+          <li><b>Verifiable output:</b> the output is structured and checkable (report, filing, extraction, decision memo).</li>
+          <li><b>Definability:</b> in one sentence each, the trigger, inputs, and definition of done are clear.</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>Commercial shape — should we build it?</h4>
+        <ul class="tight">
+          <li><b>Business value:</b> a measurable outcome the business cares about (cost, cycle time, capacity, revenue, risk).</li>
+          <li><b>Volume &amp; frequency:</b> high enough to clear an ROI bar once cost per case is included.</li>
+          <li><b>Error tolerance:</b> the workflow tolerates the agent's error mode, or the needed human review and controls are defined.</li>
+          <li><b>Compensating controls:</b> layered controls (maker-checker, reconciliations, attestations) so one missed check does not reach the final output.</li>
+          <li><b>Durability:</b> still worth having in a year, not likely to be absorbed by near-term model capabilities.</li>
+        </ul>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <svg viewBox="0 0 900 460" role="img" aria-label="Use case fit on technical and commercial axes">
+        <g font-family="system-ui,sans-serif" font-size="12" fill="#D8E6F2">
+          <line x1="120" y1="40" x2="120" y2="380" stroke="#9FB4C8" stroke-width="1.5"/>
+          <line x1="120" y1="380" x2="860" y2="380" stroke="#9FB4C8" stroke-width="1.5"/>
+          <text x="40" y="60" fill="#9FB4C8">High</text><text x="40" y="375" fill="#9FB4C8">Low</text>
+          <text x="30" y="220" fill="#9FB4C8" transform="rotate(-90 30 220)">Commercial fit</text>
+          <text x="180" y="410" fill="#9FB4C8">Low</text><text x="800" y="410" fill="#9FB4C8">High</text>
+          <text x="430" y="430" fill="#9FB4C8">Technical fit</text>
+          <!-- quadrants -->
+          <rect x="140" y="60" width="350" height="150" rx="12" fill="#16304A" stroke="rgba(255,255,255,.18)"/>
+          <text x="160" y="95" fill="#FFFFFF" font-weight="700" font-size="15">Agent candidate: prove the tech case</text>
+          <text x="160" y="125" fill="#E8B86D">Watch out</text>
+          <text x="160" y="148" fill="#D8E6F2">Confirm reasoning and judgment beat rules or</text>
+          <text x="160" y="166" fill="#D8E6F2">robotic automation before committing.</text>
+          <text x="160" y="190" fill="#9FB4C8">Risk: over-engineering.</text>
+          <rect x="510" y="60" width="330" height="150" rx="12" fill="#E8835A"/>
+          <text x="530" y="100" fill="#FFFFFF" font-weight="700" font-size="16">Highest priority builds</text>
+          <text x="530" y="128" fill="#FFFFFF">High on both axes.</text>
+          <rect x="140" y="230" width="350" height="130" rx="12" fill="#10243A" stroke="rgba(255,255,255,.12)"/>
+          <text x="160" y="270" fill="#9FB4C8" font-weight="700" font-size="15">Deprioritize</text>
+          <text x="160" y="296" fill="#9FB4C8">Low on both axes.</text>
+          <rect x="510" y="230" width="330" height="130" rx="12" fill="#16304A" stroke="rgba(255,255,255,.18)"/>
+          <text x="530" y="265" fill="#FFFFFF" font-weight="700" font-size="15">Agent candidate: prove the business case</text>
+          <text x="530" y="295" fill="#E8B86D">Watch out</text>
+          <text x="530" y="318" fill="#D8E6F2">Ensure appropriate human-in-the-loop controls</text>
+          <text x="530" y="336" fill="#D8E6F2">and find repeatability before scaling.</text>
+        </g>
+      </svg>
+      <figcaption><b>Figure 4 (redrawn).</b> Placement on the technical-fit × commercial-fit grid.</figcaption>
+    </figure>
+
+    <h3>Checkpoint 2 — Is the use case ready to build?</h3>
+    <p>A case can be agent-shaped and valuable yet still not ready. This checkpoint looks at what the build will require; each item below must be in place or carry a firm date before a dedicated team is assigned.</p>
+    <ul class="tight">
+      <li class="star-item"><b>Systems and environments:</b> source systems and APIs named, credentials and network paths confirmed, a test environment that mirrors production.</li>
+      <li><b>Process knowledge:</b> current SOPs, documented decision logic, and the edge cases experienced people handle by instinct.</li>
+      <li><b>Data access:</b> read access to live production data, ideally with a snapshot capability, so evals can be built from snapshots rather than hand-picked history.</li>
+      <li><b>People:</b> a business DRI who settles disputed cases, SMEs with dedicated weekly review time, an engineer who builds and deploys connectors, an executive sponsor who can unblock, and teams ready to adopt new ways of working.</li>
+      <li class="star-item"><b>Security and compliance:</b> the review path identified and started early enough to run in parallel with the build, not at go-live.</li>
+    </ul>
+    <p>Most schedule risk sits in this list. Start access requests, environment provisioning, and security/architecture reviews on day one — they often depend on other teams and take longer than the build. A case that is agent-shaped but not ready goes to <b>Delay</b> with a short list of what must change.</p>
+  </div>
+</section>
+
+<!-- ============ PHASE 2 ============ -->
+<section class="card" id="phase2">
+  <div class="phase-head">
+    <span class="phase-tag">PHASE 2</span>
+    <h2>Discover and Design</h2>
+    <p class="phase-sub">Discovery and design run together, each sharpening the other.</p>
+  </div>
+
+  <div class="step" id="step02">
+    <div class="step-top"><span class="step-num">02</span><h3>Discover the use case</h3></div>
+    <p>In most enterprises the knowledge of how work is done today is not written down, or where it is, it is out of date; it sits with time-constrained people. Discovery moves fastest with well-defined SOPs, clearly articulated edge cases, one business DRI who settles conflicts, SMEs with dedicated review time, and recordings of sessions for analysis.</p>
+    <p>Run discovery as a series of deep-dive sessions with SMEs and engineers: observe the workflow end to end, capturing each step and the systems and tools used. Record baseline metrics — volume, cycle time, error rate, and whatever quality measure the team uses — as the value baseline for the case.</p>
+    <p>Sessions produce an <b>Agent Requirement Document (ARD)</b>, similar to a PRD but extended for agents. It covers: business problem and impact; current-state workflow; proposed agent scope; guardrails and human review; evaluation and success criteria; security and governance; roles, risks, and timeline.</p>
+    <div class="notice">Pro tip: start the ARD on day one, before most sections can be filled. The gaps set the agenda for each deep dive — a better use of an expert's hour than an open-ended interview. The draft also surfaces early whether scope is too narrow to scale or too wide to be feasible.</div>
+  </div>
+
+  <div class="step" id="step03">
+    <div class="step-top"><span class="step-num">03</span><h3>Design the agent architecture</h3></div>
+    <p>Start from the current-state process captured in discovery, then reimagine it: what should the end-to-end workflow look like with an agent in it? Some steps disappear, some are added, and the flow itself may change. Plan early how the new process fits the related workflows that depend on it.</p>
+    <p>The target state sets out which steps the agent takes, which stay with people, what people do differently, where a person reviews the agent's work, and what happens to a case the agent cannot handle. Write it at the same level of detail as the current state so SMEs can place the two side by side and confirm nothing today has been dropped.</p>
+    <p>Then design the architecture for that workflow: triggers, tools, decision points, escalation paths, and how the work splits into sub-agents and tools. See <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> for the composable patterns reached for first.</p>
+  </div>
+
+  <div class="step" id="step04">
+    <div class="step-top"><span class="step-num">04</span><h3>Design the agent platform</h3></div>
+    <p>The platform includes the MCP servers that connect the agent to company systems, the runtime it runs in, and the supporting infrastructure around them. On a first build these are designed alongside the use case; afterward the platform carries over, so each new agent in the same business unit builds on it rather than redesigning it.</p>
+    <div class="notice">Pro tip: a centralized shared platform — a shared agent runtime and MCP gateway — materially reduces per-agent setup time. One platform per enterprise or business unit works well; a new platform per use case does not.</div>
+    <ul class="tight">
+      <li><b>MCP servers:</b> list the reads and writes each step needs, group them into servers (usually one per source system), and design tools around the agent's tasks rather than mirroring every API endpoint. See <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Writing effective tools for agents</a>.</li>
+      <li><b>Agent runtime:</b> the sandboxed environment where the agent runs and its tools execute; design must account for isolation, credential handling, and network access. See <a href="https://code.claude.com/docs/en/agent-sdk/secure-deployment" target="_blank" rel="noopener">Securely deploying AI agents</a>.</li>
+      <li><b>Supporting infrastructure:</b> container lifecycle management, session state storage, and observability. Setting these up early reduces production-setup time later.</li>
+    </ul>
+    <p>Hosting can be the vendor's managed service, a third-party provider, or your own infrastructure. The decision usually follows existing constraints — where data can go, what the platform team already operates, who maintains the agent after handover — rather than the agent itself.</p>
+  </div>
+
+  <div class="step priority" id="step05">
+    <div class="step-top"><span class="step-num">05</span><h3><span class="star">★</span> Design the acceptance criteria</h3></div>
+    <p>These are everything the approvers will judge the agent on, covering the most critical components of value, risk, and functionality:</p>
+    <ul class="tight">
+      <li><b>Accuracy targets:</b> how measured, including sampling coverage and the regression-testing approach.</li>
+      <li><b>Critical errors:</b> a short list, agreed with risk and compliance, of mistakes the agent must never make or must always catch; tier risk so accuracy targets can differ by tier.</li>
+      <li><b>Human-in-the-loop checkpoints:</b> guardrails on high-risk or irreversible actions.</li>
+      <li><b>Entitlements:</b> which systems and data the agent can read, which it can write to, and what stays human-only.</li>
+      <li><b>Interaction:</b> how the agent is triggered, where users see its output, and how they escalate or override it.</li>
+      <li><b>Business metrics:</b> the leading and lagging measures, and how each will be baselined.</li>
+    </ul>
+    <p>Agree these criteria in writing, with the teams who will sign off, before the build starts. Treat early quality targets as a starting point and calibrate after real experiments on real data; then <b>lock the targets before production testing</b> — a bar that keeps moving is a common reason go-live is delayed. The agreed bar is a gate for go-live, not a ceiling: the team can keep improving after launch.</p>
+
+    <figure class="figure">
+      <svg viewBox="0 0 900 320" role="img" aria-label="Acceptance bar set after results versus agreed at design time">
+        <g font-family="system-ui,sans-serif" font-size="12" fill="#D8E6F2">
+          <text x="60" y="34" fill="#FFFFFF" font-weight="700">Bar set after the results</text>
+          <text x="60" y="56" fill="#9FB4C8">Approvers see the results, then raise the bar</text>
+          <text x="60" y="74" fill="#9FB4C8">or bring up edge cases nobody discussed.</text>
+          <line x1="80" y1="120" x2="380" y2="120" stroke="#E8B86D" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="300" y="110" fill="#E8B86D">Acceptance bar</text>
+          <rect x="140" y="150" width="70" height="120" fill="#5A6B7A"/>
+          <text x="120" y="290" fill="#9FB4C8">Agent results</text>
+          <text x="240" y="170" fill="#FFFFFF">The target keeps shifting;</text>
+          <text x="240" y="190" fill="#D8E6F2">each time the agent reaches the bar,</text>
+          <text x="240" y="210" fill="#D8E6F2">the team is sent back to hillclimbing.</text>
+
+          <line x1="480" y1="90" x2="860" y2="90" stroke="rgba(255,255,255,.15)"/>
+          <text x="500" y="34" fill="#FFFFFF" font-weight="700">Bar agreed at design time</text>
+          <text x="500" y="56" fill="#9FB4C8">A bar based on well-defined requirements</text>
+          <text x="500" y="74" fill="#9FB4C8">and today's workflow accuracy.</text>
+          <line x1="500" y1="150" x2="860" y2="150" stroke="#E8B86D" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="720" y="140" fill="#E8B86D">Acceptance bar</text>
+          <rect x="540" y="160" width="70" height="110" fill="#5A6B7A"/>
+          <rect x="560" y="138" width="50" height="24" rx="12" fill="#E8835A"/>
+          <text x="570" y="155" fill="#FFFFFF" font-size="11">Go</text>
+          <g fill="#D8E6F2">
+            <text x="660" y="120">Step 2 · Criteria agreed with sign-off owners</text>
+            <text x="660" y="160">Step 3 · Evidence gathered against that bar</text>
+            <text x="660" y="200">Step 4 · A go / no-go decision only</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption><b>Figure 5 (redrawn).</b> An acceptance bar set after the results, compared with one agreed at design time.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PHASE 3 ============ -->
+<section class="card" id="phase3">
+  <div class="phase-head">
+    <span class="phase-tag">PHASE 3</span>
+    <h2>Build, Evaluate, and Prove in Production</h2>
+    <p class="phase-sub">Build a prototype, create the evals, hillclimb against them, set up production, and run in shadow mode alongside the current team.</p>
+  </div>
+
+  <div class="step" id="step06">
+    <div class="step-top"><span class="step-num">06</span><h3>Build the agent prototype</h3></div>
+    <p>Build the day-zero prototype from the SOP and ARD as the first agent spec. It brings together the core building blocks: the system prompt, the skills that capture how the work is done, the tools that reach company systems, and the knowledge the agent draws on. These are the pieces refined during hillclimbing.</p>
+    <div class="notice">Pro tip: SMEs give feedback on a prototype much faster than on a written spec, and the sponsor sees progress early. After SME reactions to the demo, build the first working version on the chosen runtime.</div>
+  </div>
+
+  <div class="step" id="step07">
+    <div class="step-top"><span class="step-num">07</span><h3><span class="star">★</span> Create the evals</h3></div>
+    <p>Measure the agent against a <b>golden dataset</b>: a set of real cases, with the inputs the agent sees and the outputs the work should produce. The closer the eval data is to production, the better — an agent improves from the work it will actually do. The best starting point is a snapshot of every production system the agent reads, for all cases in a period, rather than past cases SMEs pick and export by hand.</p>
+    <div class="notice">Pro tip: build evals from production snapshots, served through mock MCP servers that match production equivalents. When the eval data and mocks are faithful to production shape, far fewer surprises appear at promotion and go-live.</div>
+    <p>Real production data removes an intermediate rework step and front-loads production-environment setup. It also keeps SME bandwidth for reviewing output, marking where it went wrong, and giving plain-text feedback on what it should have done. A simple review UI lets SMEs do this without touching code; behind it sits an evaluation harness — one command runs every case through the agent, grades results, and reports a score, so each round compares with the last. The agent turns feedback into proposed prompt or skill changes for an engineer to review; each corrected case becomes a new eval case.</p>
+    <p>If live read access is not available early, start from historical cases with SME annotation of the reasoning. This gets the build moving but usually shifts more work into shadow mode, because history leans toward common paths and rarely keeps the reasoning. Synthetic data should not be relied on beyond first prototypes; sanitized, masked historical data that keeps the real messiness is the better fallback.</p>
+    <ul class="tight">
+      <li class="star-item"><b>Freeze inputs as the agent sees them:</b> no pre-cleaning or cherry-picking — if production data is messy, eval data is messy too.</li>
+      <li><b>Match production proportions:</b> common paths, edge cases, and known hard variants in roughly today's mix.</li>
+      <li><b>Keep the rationale, not just the label:</b> a pass/fail without reasoning says it is wrong but gives no context to fix it.</li>
+      <li><b>Version and lock the set:</b> hillclimb against a frozen version; add new cases to the next one. If a ground-truth case is wrong, account for it before comparing two runs so a score change reflects agent performance, not eval-set drift.</li>
+      <li class="star-item"><b>Keep a held-out set:</b> repeated prompt and skill changes can tune the agent to the eval set rather than the task; hold back cases not used for hillclimbing and check against them before each release.</li>
+      <li><b>Agree on sensitive data handling:</b> settle how sensitive data is handled before any of it moves.</li>
+    </ul>
+    <p>Turn the Phase 2 acceptance criteria into graders: code-based checks where an answer can be matched, or a model score against an SME-drafted rubric for judgment calls (with SMEs reviewing a sample). Weight graders by what an error costs — in most regulated workflows a missed error matters far more than a false alarm. See <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a>.</p>
+  </div>
+
+  <div class="step" id="step08">
+    <div class="step-top"><span class="step-num">08</span><h3><span class="star">★</span> Hillclimb on the evals</h3></div>
+    <p>Hillclimbing is the iterative process of refining agent instructions to improve performance on the benchmark until it meets the acceptance criteria. A typical iteration:</p>
+    <ol class="rules">
+      <li><b>Run the full set:</b> run every case, ideally several trials each.</li>
+      <li><b>Read the traces:</b> SMEs look at the output and the full transcript — tool calls, reasoning, intermediate results — to identify the positive and negative steps.</li>
+      <li><b>Cluster the failures:</b> parse many trajectories and SME feedback to identify root causes and clusters of failure modes (e.g., stopping before verifying the output, choosing the wrong tool). Fix the most common mode first, not the most recent case. Clustering before patching keeps the agent tuned to the end-to-end workflow, not individual cases.</li>
+      <li><b>Patch the primitives:</b> change the system prompt, tools, or skills to close that failure mode, then rerun the full set to confirm improvement and that nothing else regressed.</li>
+    </ol>
+    <p>Sometimes the ground truth is fixed as well as the agent: a claims reviewer may have labeled a case "approve," while the agent correctly denied it because policy was updated last quarter. Ship versioned releases so there is a clear record of which version produced which result; continue until the agent meets the criteria on the golden dataset. Set a budget and a stop rule up front — each full run costs model inference and graders, and long agent runs add up quickly. Use a smaller subset for quick checks outside the loop; save full runs for changes worth confirming.</p>
+
+    <figure class="figure">
+      <svg viewBox="0 0 900 330" role="img" aria-label="Hillclimb loop and versioned releases toward the acceptance bar">
+        <defs>
+          <marker id="arr6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#9FB4C8"/></marker>
+        </defs>
+        <g font-family="system-ui,sans-serif" font-size="12" fill="#D8E6F2">
+          <!-- loop boxes -->
+          <rect x="40" y="40" width="170" height="60" rx="10" fill="#16304A" stroke="rgba(255,255,255,.18)"/>
+          <text x="58" y="64" fill="#FFFFFF" font-weight="700">1 · Run the full set</text>
+          <text x="58" y="84" fill="#9FB4C8">Every case, several trials each</text>
+          <line x1="210" y1="70" x2="270" y2="70" stroke="#9FB4C8" marker-end="url(#arr6)"/>
+          <rect x="275" y="40" width="170" height="60" rx="10" fill="#16304A" stroke="rgba(255,255,255,.18)"/>
+          <text x="293" y="64" fill="#FFFFFF" font-weight="700">2 · Read the traces</text>
+          <text x="293" y="84" fill="#9FB4C8">Mark the step where it went wrong</text>
+          <line x1="360" y1="100" x2="360" y2="160" stroke="#9FB4C8" marker-end="url(#arr6)"/>
+          <rect x="275" y="165" width="170" height="60" rx="10" fill="#16304A" stroke="rgba(255,255,255,.18)"/>
+          <text x="293" y="189" fill="#FFFFFF" font-weight="700">3 · Cluster the failures</text>
+          <text x="293" y="209" fill="#9FB4C8">Fix the most common mode first</text>
+          <line x1="275" y1="195" x2="215" y2="195" stroke="#9FB4C8" marker-end="url(#arr6)"/>
+          <rect x="40" y="165" width="170" height="60" rx="10" fill="#E8835A"/>
+          <text x="58" y="189" fill="#FFFFFF" font-weight="700">4 · Patch the primitives</text>
+          <text x="58" y="209" fill="#FFFFFF">System prompt, tools, or skills</text>
+          <line x1="125" y1="165" x2="125" y2="102" stroke="#E8B86D" stroke-dasharray="5 4" marker-end="url(#arr6)"/>
+          <text x="60" y="255" fill="#9FB4C8">Clustering before patching keeps the agent tuned to the end-to-end workflow.</text>
+
+          <!-- versioned bars -->
+          <text x="560" y="40" fill="#FFFFFF" font-weight="700">Versioned releases</text>
+          <line x1="560" y1="80" x2="860" y2="80" stroke="#E8B86D" stroke-width="2" stroke-dasharray="7 5"/>
+          <text x="760" y="70" fill="#E8B86D">Acceptance bar</text>
+          <g fill="#5A6B7A">
+            <rect x="560" y="220" width="34" height="50"/><rect x="605" y="205" width="34" height="65"/><rect x="650" y="190" width="34" height="80"/>
+            <rect x="695" y="175" width="34" height="95"/><rect x="740" y="160" width="34" height="110"/>
+          </g>
+          <rect x="785" y="150" width="34" height="120" fill="#E8835A"/>
+          <text x="556" y="292" fill="#9FB4C8">v0</text><text x="781" y="292" fill="#9FB4C8">v5</text>
+          <text x="600" y="312" fill="#9FB4C8">Prototype · Hillclimb (figures illustrative)</text>
+        </g>
+      </svg>
+      <figcaption><b>Figure 6 (redrawn).</b> The hillclimb loop and versioned releases approaching the acceptance bar.</figcaption>
+    </figure>
+  </div>
+
+  <div class="step" id="step09">
+    <div class="step-top"><span class="step-num">09</span><h3>Set up the production environment</h3></div>
+    <p>Once the agent clears the bar on the golden dataset, promote the stack into production. The internal build team:</p>
+    <ul class="tight">
+      <li>Deploys the MCP servers, containers, and agent runtime from test into production;</li>
+      <li>Repoints each tool at the production systems of record with production credentials;</li>
+      <li>Integrates the agent with surrounding systems it reads from and writes back to — case management, ticketing, document stores;</li>
+      <li>Implements the trigger workflow: a schedule, an upstream event, or a user request;</li>
+      <li>Deploys the agent UI where users and reviewers see and act on output;</li>
+      <li>Implements the agent identity, access controls, and entitlements agreed in the acceptance criteria.</li>
+    </ul>
+    <p>Once the environment is set up, run a production smoke test to confirm the agent reaches every tool and can complete a case.</p>
+  </div>
+
+  <div class="step" id="step10">
+    <div class="step-top"><span class="step-num">10</span><h3><span class="star">★</span> Run in production shadow mode</h3></div>
+    <p>With the production stack in place, run the agent on live cases alongside the current process without acting on its outputs. SMEs grade the agent and the current process on the same rubric. Any errors found are added to the golden dataset, and the team continues hillclimbing. Shadow mode also builds confidence before go-live, measures cost and latency, and surfaces integration problems that never appear in a test environment.</p>
+    <div class="notice">Pro tip: get the agent into production shadow mode as early as possible. Hillclimbing can continue here, reducing or removing the need to hillclimb on snapshots. Keep snapshotting live cases into the static eval set while the agent runs on real work.</div>
+  </div>
+</section>
+
+<!-- ============ PHASE 4 ============ -->
+<section class="card" id="phase4">
+  <div class="phase-head">
+    <span class="phase-tag">PHASE 4</span>
+    <h2>Go Live</h2>
+  </div>
+
+  <div class="step" id="step11">
+    <div class="step-top"><span class="step-num">11</span><h3>Finalize go-live sign-off</h3></div>
+    <p>By this point the go-live decision should be close to mechanical: stakeholder teams already agreed the criteria in Phase 2, and evidence against those criteria was gathered in Phase 3. Record the go/no-go decision with the evidence and finalize sign-off from the business sponsor and any required governance stakeholders.</p>
+    <p>Two failure modes are still common here:</p>
+    <ul class="tight">
+      <li><b>No single decision owner:</b> several stakeholders each hold part of the decision, so go/no-go stalls with no one able to make the call.</li>
+      <li><b>Operations not ready:</b> no named owner, rollback trigger, or trained team yet; in regulated settings, governance documents may not reflect the new process.</li>
+    </ul>
+    <p>This is where agreeing acceptance criteria early, with the right stakeholders, pays off: approvers confirm a bar they set, on evidence they asked for.</p>
+  </div>
+</section>
+
+<!-- ============ PHASE 5 ============ -->
+<section class="card" id="phase5">
+  <div class="phase-head">
+    <span class="phase-tag">PHASE 5</span>
+    <h2>Sustain</h2>
+    <p class="phase-sub">Unlike Phases 1–4, this phase does not end until the agent is retired.</p>
+  </div>
+
+  <div class="step" id="step12">
+    <div class="step-top"><span class="step-num">12</span><h3>Plan the rollout</h3></div>
+    <p>Decide whether to roll out all at once, by certain case types first, or through a time-boxed pilot. In a phased rollout, start with the case types where the agent did best in shadow mode, then widen scope. Human review ramps down the same way: most agents in regulated work launch with a person checking some or all output, with an agreement with business and risk on the evidence that allows smaller samples later.</p>
+    <ul class="tight">
+      <li class="star-item"><b>Cutover and rollback:</b> plan the cutover before go-live, including cases already in flight, and define a rollback trigger specific enough for whoever is on call to act on without a meeting.</li>
+      <li><b>Train the people:</b> they need to know what the agent does, what it does not do, how to escalate, and how to override it — and that overriding it is expected, not a sign something went wrong.</li>
+      <li><b>Change management:</b> training alone is not enough. For each user group, explain why they should use it: what gets easier, what changes in their day, what stays with them.</li>
+    </ul>
+  </div>
+
+  <div class="step" id="step13">
+    <div class="step-top"><span class="step-num">13</span><h3>Maintain the agent</h3></div>
+    <p>Name an owner before go-live — usually the use-case tech lead together with the SME lead. The owner keeps the runbooks, eval suite, prompts, and rollback procedure current, so people other than the original build team can run and change the agent. Bring the agent into the company's existing release process: changes to prompts, tools, or the model are reviewed, tested against the eval suite, and rolled out in stages, like any other production system.</p>
+    <p>Once live, the owner carries two key responsibilities:</p>
+    <ul class="tight">
+      <li class="star-item"><b>Measuring the agent:</b> sampled QA on live output, regression evals on every change including model upgrades, and alerts on drift and cost per case. When a reviewer finds a wrong case, add it to the golden dataset so the next change is tested against it. With the eval suite in place, a model upgrade becomes a routine change rather than a project.</li>
+      <li class="star-item"><b>Keeping the agent and the SOP in step:</b> when a procedure changes, update the agent's instructions at the same time, so it does not work from old and new guidance side by side. In reverse, each decision SMEs make during build goes back into the SOP, leaving the enterprise with sharper procedures for people as well as the agent.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ASSETS ============ -->
+<section class="card" id="assets">
+  <h2>A repeatable process is as valuable an output as the agent</h2>
+  <p>The production agent is just one output. The others that accumulate through the loop:</p>
+  <div class="grid">
+    <div class="tile"><span class="no">A1</span><h3>Prioritization checkpoints</h3><p>The two-gate screening and four-route backlog model.</p></div>
+    <div class="tile"><span class="no">A2</span><h3>MCP servers</h3><p>Reusable connectors grouped by source system.</p></div>
+    <div class="tile"><span class="no">A3</span><h3>Agent runtime</h3><p>The sandboxed, governed execution foundation.</p></div>
+    <div class="tile"><span class="no">A4</span><h3>Eval suite</h3><p>Production-faithful golden dataset, graders, held-out set.</p></div>
+    <div class="tile"><span class="no">A5</span><h3>Acceptance framework</h3><p>The written, locked criteria and critical-error list.</p></div>
+    <div class="tile"><span class="no">A6</span><h3>Runbooks</h3><p>Operations, escalation, and rollback procedures.</p></div>
+    <div class="tile"><span class="no">A7</span><h3>The team itself</h3><p>A team that has run the loop once and understands the methodology.</p></div>
+  </div>
+  <p>The build itself is rarely the long pole. Environment setup, system access, expert availability, scope definition, and sign-off are. Teams shorten that pole by checking technical readiness before kickoff, naming SMEs with time actually allocated, and agreeing acceptance criteria with the approvers up front.</p>
+</section>
+
+<div class="foot">
+  <b>Copyright © 2026 CHQ Company. All rights reserved.</b><br>
+  Compiled &amp; Architected by Richard Chen · Structured compilation of a public Anthropic FDE field article; not an official Anthropic product.<br>
+  Original content and diagrams remain the property of the original author and Anthropic. See <a href="appendix/legal.html">Adaptation &amp; Notice</a> and <a href="appendix/sources.html">Sources</a>.
+</div>
+
+</main>
+</div>
+
+<script src="assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>
