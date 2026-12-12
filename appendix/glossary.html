@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossary · Agent Playbook · CHQ</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>body{background:linear-gradient(180deg,rgba(10,22,38,.72),rgba(10,22,38,.9)),url("../assets/img/bg-content.jpg") center/cover no-repeat fixed var(--bg);}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="../main.html">← Back to Playbook</a></li>
+    <li><a href="sources.html">Sources &amp; Acknowledgements</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="legal.html">Adaptation &amp; Notice</a></li>
+    <li><a href="javascript:CHQAuth.logout()">Sign out</a></li>
+  </ol>
+</nav>
+<main>
+<header class="page">
+  <h1>Glossary</h1>
+  <p class="sub">Bilingual terms used across the playbook (English · 中文对照).</p>
+</header>
+
+<section class="card">
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Term</th><th>Abbr.</th><th>中文</th><th>Working definition</th></tr></thead>
+    <tbody>
+      <tr><td>Agent-shaped</td><td>—</td><td>智能体形态</td><td>A case that both leverages model reasoning and delivers real business impact.</td></tr>
+      <tr><td>Agent Requirement Document</td><td>ARD</td><td>智能体需求文档</td><td>The agent extension of a PRD: problem, scope, guardrails, evals, governance, roles and timeline.</td></tr>
+      <tr><td>Model Context Protocol</td><td>MCP</td><td>模型上下文协议</td><td>Servers that connect the agent to company systems, grouped by source system.</td></tr>
+      <tr><td>Agent runtime</td><td>—</td><td>智能体运行时</td><td>The sandboxed environment where the agent runs and its tools execute; isolation, credentials, network.</td></tr>
+      <tr><td>Evaluations</td><td>Evals</td><td>评测体系</td><td>The dataset, graders, and harness used to measure agent performance against criteria.</td></tr>
+      <tr><td>Golden dataset</td><td>—</td><td>黄金数据集</td><td>Real cases with the agent's inputs and expected outputs, used as the hillclimb baseline.</td></tr>
+      <tr><td>Hillclimbing</td><td>—</td><td>爬山式迭代</td><td>Iteratively refining prompts, tools, and skills until the benchmark meets the acceptance bar.</td></tr>
+      <tr><td>Production shadow mode</td><td>—</td><td>生产影子模式</td><td>Running on live cases alongside the current process without acting on outputs, to build confidence and surface issues.</td></tr>
+      <tr><td>Human-in-the-loop</td><td>HITL</td><td>人机协同复核</td><td>Human review checkpoints on high-risk or irreversible actions.</td></tr>
+      <tr><td>Entitlements</td><td>—</td><td>权限边界</td><td>Which systems and data the agent can read, write, or must leave human-only.</td></tr>
+      <tr><td>Directly Responsible Individual</td><td>DRI</td><td>业务直接责任人</td><td>The business owner with authority to settle disputed cases.</td></tr>
+      <tr><td>Subject Matter Expert</td><td>SME</td><td>业务领域专家</td><td>Experts who review outputs and contribute domain knowledge and edge cases.</td></tr>
+      <tr><td>Standard Operating Procedure</td><td>SOP</td><td>标准作业程序</td><td>The documented current-state process the agent and people follow.</td></tr>
+      <tr><td>Held-out set</td><td>—</td><td>盲测保留集</td><td>Cases withheld from hillclimbing, used to check before each release against over-fitting.</td></tr>
+      <tr><td>Grader</td><td>—</td><td>评分器</td><td>A code check or model rubric that scores a case; weighted by the cost of an error.</td></tr>
+      <tr><td>Escalation path</td><td>—</td><td>升级上报链路</td><td>Where a case the agent cannot handle is routed to a person or another system.</td></tr>
+      <tr><td>Runbook</td><td>—</td><td>运维手册</td><td>Maintained operations, escalation, and rollback procedures for the live agent.</td></tr>
+      <tr><td>Drift</td><td>—</td><td>行为漂移</td><td>Change in live output distribution over time, monitored with alerts.</td></tr>
+      <tr><td>Compensating controls</td><td>—</td><td>补偿性控制</td><td>Layered controls (maker-checker, reconciliation, attestation) so one missed check does not reach the final output.</td></tr>
+      <tr><td>Checkpoint</td><td>—</td><td>检查关卡</td><td>A gate that routes a candidate use case forward, back, aside, or to the backlog.</td></tr>
+      <tr><td>Acceptance criteria</td><td>—</td><td>验收标准</td><td>The written, locked bar approvers judge the agent on before go-live.</td></tr>
+      <tr><td>Go / No-go</td><td>—</td><td>上线决断</td><td>The final evidence-based decision to launch or hold.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div class="foot">
+  <b>Copyright © 2026 CHQ Company. All rights reserved.</b><br>
+  Compiled &amp; Architected by Richard Chen · Bilingual reference compiled for internal delivery use.
+</div>
+</main>
+</div>
+<script src="../assets/js/auth.js"></script>
+<script>CHQAuth.requireAuth();</script>
+</body>
+</html>
